@@ -439,13 +439,28 @@
     openModal(`<div class="seal">♥</div><h3>Gracias por tu opinión</h3><p>Leemos cada respuesta. Nos ayuda a mejorar cada campaña.</p><button class="btn btn--ink" data-close>Cerrar</button>`);
   });
 
-  /* ---------- Contacto (n8n) y créditos ---------- */
+  /* ---------- Contacto (n8n), dudas (Google Forms) y chatbot ---------- */
   $("#contactBtn").addEventListener("click", () => {
     if (CONFIG.n8nFormUrl) { window.open(CONFIG.n8nFormUrl, "_blank", "noopener"); return; }
-    openModal(`<h3>Formulario de contacto</h3><p>Aquí se abrirá nuestro formulario. Al enviarlo recibirás una respuesta por correo con un enlace para reservar una llamada.</p>
-      <p class="hint">Pendiente de conectar con el workflow de n8n: pega su URL en <code>CONFIG.n8nFormUrl</code>, en <code>shared.js</code>.</p>
+    openModal(`<h3>Formulario de contacto</h3><p>Estamos activando nuestro formulario en línea. Vuelve a intentarlo en unos días.</p>
       <button class="btn btn--ink" data-close>Entendido</button>`);
   });
+  if (CONFIG.faqFormUrl) { const faq = $("#faqBtn"); faq.href = CONFIG.faqFormUrl; faq.hidden = false; }
+
+  // Chat de n8n («CDN Embed»): solo se carga cuando hay un webhook configurado
+  if (CONFIG.chatWebhookUrl) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css";
+    document.head.prepend(css);
+    import("https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js")
+      .then(({ createChat }) => createChat({
+        webhookUrl: CONFIG.chatWebhookUrl,
+        initialMessages: ["Bienvenido a Atlántica.", "Soy su asistente virtual. Pregúnteme por nuestras conservas, los envíos o cómo verificar su lata."],
+        i18n: { en: { title: "Atlántica", subtitle: "Atención al cliente", footer: "", getStarted: "Nueva conversación", inputPlaceholder: "Escriba su consulta…" } },
+      }))
+      .catch((err) => console.warn("No se pudo cargar el chat:", err));
+  }
+
   $("#creditsBtn").addEventListener("click", () => openModal(`<h3>Créditos de las fotografías</h3>
     <p>Fotografías de Wikimedia Commons, usadas según sus licencias.</p>
     <ul class="credits">${PHOTO_CREDITS.map(([t, a, l, u]) => `<li>«${esc(t)}» · ${esc(a)} · <a href="${u}" target="_blank" rel="noopener">${l}</a></li>`).join("")}</ul>`));

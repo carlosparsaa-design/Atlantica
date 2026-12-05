@@ -469,3 +469,16 @@ button.way:hover { background: #fff; }
 @media print {
   .nav, .topbar, .footer, .toast { display: none !important; }
 }
+
+/* ---------- Contacto y chat ---------- */
+.contact__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+.contact__actions [hidden] { display: none; }
+:root {
+  --chat--color-primary: #b8955a; --chat--color-primary-shade-50: #a1814a; --chat--color-primary-shade-100: #8b6f3f;
+  --chat--color-secondary: #b8955a; --chat--color-secondary-shade-50: #a1814a;
+  --chat--color-dark: #0d141f; --chat--border-radius: 2px;
+  --chat--header--background: #0d141f; --chat--header--color: #efdcae;
+  --chat--toggle--background: #b8955a; --chat--toggle--hover--background: #a1814a; --chat--toggle--active--background: #8b6f3f; --chat--toggle--color: #fff;
+  --chat--message--user--background: #0d141f; --chat--message--user--color: #faf6ef;
+  --chat--heading--font-size: 1.6rem; --chat--subtitle--font-size: .85rem;
+}

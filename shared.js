@@ -4,12 +4,21 @@
    ========================================================= */
 
 /* ---- CONFIGURACIÓN -------------------------------------------------
-   n8nFormUrl: URL de producción del formulario de n8n («Contáctanos»).
-   publicUrl:  dirección pública de la web cuando se publique. Los QR de
-               las latas apuntan aquí. Vacío = la dirección actual.       */
+   Pega entre comillas las direcciones que te da cada herramienta.
+   Mientras una esté vacía, su botón no se muestra o avisa al visitante.
+
+   n8nFormUrl:     URL de producción del formulario de n8n («Contáctanos»).
+   faqFormUrl:     enlace del Google Forms vinculado a la hoja «FAQ»
+                   («Escribe tus dudas»).
+   chatWebhookUrl: URL de producción del chat de n8n (modo Embedded chat).
+                   Termina en /chat.
+   publicUrl:      dirección pública de la web. Los QR de las latas apuntan
+                   aquí: si cambia, hay que volver a generarlos.            */
 const CONFIG = {
   n8nFormUrl: "",
-  publicUrl: "https://carlosparsaa-design.github.io/atlantica/",
+  faqFormUrl: "",
+  chatWebhookUrl: "",
+  publicUrl: "https://atlantica-green.vercel.app/",
 };
 
 /* ---- PRODUCTOS (precios de venta al público, IVA incluido) ---------- */
