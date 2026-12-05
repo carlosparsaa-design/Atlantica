@@ -8,16 +8,16 @@
    Mientras una esté vacía, su botón no se muestra o avisa al visitante.
 
    n8nFormUrl:     URL de producción del formulario de n8n («Contáctanos»).
-   faqFormUrl:     enlace del Google Forms vinculado a la hoja «FAQ»
-                   («Escribe tus dudas»).
+   faqFormUrl:     enlace del formulario «Escribe tus dudas», que guarda
+                   cada consulta en la hoja «FAQ».
    chatWebhookUrl: URL de producción del chat de n8n (modo Embedded chat).
                    Termina en /chat.
    publicUrl:      dirección pública de la web. Los QR de las latas apuntan
                    aquí: si cambia, hay que volver a generarlos.            */
 const CONFIG = {
-  n8nFormUrl: "",
-  faqFormUrl: "",
-  chatWebhookUrl: "",
+  n8nFormUrl: "https://instancia-pruebas-trabajos-carlos-parga-n8n.tj1ort.easypanel.host/form/atlantica-contacto",
+  faqFormUrl: "https://instancia-pruebas-trabajos-carlos-parga-n8n.tj1ort.easypanel.host/form/atlantica-dudas",
+  chatWebhookUrl: "https://instancia-pruebas-trabajos-carlos-parga-n8n.tj1ort.easypanel.host/webhook/4658e47b-788a-41a3-8c10-cd70d2cbffe0/chat",
   publicUrl: "https://atlantica-green.vercel.app/",
 };
 
